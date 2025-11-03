@@ -1,1 +1,50 @@
-1
+{# apps/loan/templates/loan/index.html #}
+{% extends "loan_base.html" %}
+
+{% block loan_content %}
+<div class="container py-5 text-center">
+    <h1 class="display-4 fw-bold mb-4 text-primary">
+        <i class="bi bi-bank"></i> 대출 서비스에 오신 것을 환영합니다!
+    </h1>
+    <p class="lead mb-5 text-muted">
+        쉽고 빠르게 대출을 신청하고, 현재 심사 상태를 확인하세요.
+    </p>
+
+    <div class="row justify-content-center">
+        
+        {# --- 현재 신청 상태 카드 --- #}
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-lg border-0 h-100">
+                <div class="card-body p-4">
+                    <i class="bi bi-file-text display-3 text-info mb-3"></i>
+                    <h5 class="card-title fw-semibold">현재 진행 중인 신청</h5>
+                    <p class="card-text fs-1 fw-bolder text-dark">{{ loan_count }} 건</p>
+                    <a href="{{ url_for('loan.my_loan_list') }}" class="btn btn-outline-info btn-lg mt-3">
+                        <i class="bi bi-list-check"></i> 신청 내역 보기
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        {# --- 대출 신청하기 카드 --- #}
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-lg border-0 h-100 bg-success text-white">
+                <div class="card-body p-4">
+                    <i class="bi bi-currency-dollar display-3 mb-3"></i>
+                    <h5 class="card-title fw-semibold">새로운 대출 신청</h5>
+                    <p class="card-text fs-5">필요한 금액을 지금 바로 신청하세요.</p>
+                    <a href="{{ url_for('loan.apply_loan') }}" class="btn btn-light btn-lg mt-3 fw-bold">
+                        <i class="bi bi-arrow-right-circle"></i> 신청 시작
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-5 pt-3">
+        <h5 class="text-secondary">서비스 이용 안내</h5>
+        <p class="small text-muted">모든 대출 신청은 신용 평가 모델을 통한 1차 심사 후 전문가의 최종 승인을 거쳐 처리됩니다.</p>
+    </div>
+</div>
+{% endblock %}

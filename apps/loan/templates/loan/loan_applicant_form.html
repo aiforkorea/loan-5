@@ -1,0 +1,104 @@
+{# apps/loan/templates/loan/loan_applicant_form.html #}
+{% extends "loan_base.html" %}
+
+{% block loan_content %}
+<h3 class="mb-4"><i class="bi bi-pencil-square"></i> {{ title }}</h3>
+<p class="text-muted">대출 신청 정보를 정확하게 입력해주세요. 신청 후 전문가의 심사를 거치게 됩니다.</p>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="POST" class="needs-validation" novalidate>
+            {{ form.hidden_tag() }}
+            
+            {# cust_id는 HiddenField로 views.py에서 설정했으므로 숨김 #}
+            {{ form.cust_id }}
+            
+            <div class="row g-3">
+                
+                {# --- 1. 신청 기본 정보 --- #}
+                <div class="col-md-6">
+                    <label for="{{ form.applicant_date.id }}" class="form-label">{{ form.applicant_date.label }}</label>
+                    <input type="date" class="form-control" id="{{ form.applicant_date.id }}" name="{{ form.applicant_date.name }}" 
+                           value="{{ form.applicant_date.data.isoformat() if form.applicant_date.data else '' }}" required>
+                    {% if form.applicant_date.errors %}
+                        {% for error in form.applicant_date.errors %}
+                            <div class="invalid-feedback d-block">{{ error }}</div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="{{ form.applicant_time.id }}" class="form-label">{{ form.applicant_time.label }}</label>
+                    {{ form.applicant_time(class="form-control", placeholder="HHMMSS", required=true) }}
+                    {% for error in form.applicant_time.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+
+                {# --- 2. 수입 정보 --- #}
+                <div class="col-md-6">
+                    <label for="{{ form.applicant_income.id }}" class="form-label">{{ form.applicant_income.label }} (원)</label>
+                    {{ form.applicant_income(class="form-control", placeholder="숫자만 입력", type="number") }}
+                    {% for error in form.applicant_income.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+                
+                <div class="col-md-6">
+                    <label for="{{ form.coapplicant_income.id }}" class="form-label">{{ form.coapplicant_income.label }} (원)</label>
+                    {{ form.coapplicant_income(class="form-control", placeholder="숫자만 입력", type="number") }}
+                    {% for error in form.coapplicant_income.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+
+                {# --- 3. 대출 정보 --- #}
+                <div class="col-md-4">
+                    <label for="{{ form.loan_amount.id }}" class="form-label">{{ form.loan_amount.label }} (원)</label>
+                    {{ form.loan_amount(class="form-control", placeholder="대출 희망 금액", type="number") }}
+                    {% for error in form.loan_amount.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+                
+                <div class="col-md-4">
+                    <label for="{{ form.loan_amount_term.id }}" class="form-label">{{ form.loan_amount_term.label }}</label>
+                    {{ form.loan_amount_term(class="form-control", placeholder="개월 수", type="number") }}
+                    {% for error in form.loan_amount_term.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+
+                <div class="col-md-4">
+                    <label for="{{ form.credit_history.id }}" class="form-label">{{ form.credit_history.label }}</label>
+                    {{ form.credit_history(class="form-control", placeholder="예: 0.85 (0~1.0)", step="0.01", min="0", max="1") }}
+                    {% for error in form.credit_history.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+                
+                {# --- 4. 기타 정보 --- #}
+                <div class="col-md-6">
+                    <label for="{{ form.property_area.id }}" class="form-label">{{ form.property_area.label }}</label>
+                    {{ form.property_area(class="form-select") }}
+                    {% for error in form.property_area.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}
+                </div>
+
+                {# loan_account_id는 일반 사용자 폼에서는 사용하지 않거나 hidden 처리 #}
+                {{ form.loan_account_id(class="d-none") }}
+                
+                <div class="col-12 mt-4">
+                    <button type="submit" class="btn btn-primary btn-lg me-2">{{ form.submit.label }}</button>
+                    <a href="{{ url_for('loan.my_loan_list') }}" class="btn btn-secondary btn-lg">취소</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Bootstrap form validation
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+          }, false)
+        })
+    })()
+</script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{# apps/loan/templates/loan/cust_list.html #}
+{% extends "loan_base.html" %}
+{% import "_macros.html" as macros %}
+
+{% block loan_content %}
+<h3 class="mb-4"><i class="bi bi-people"></i> 고객 정보 관리 목록</h3>
+<p class="text-muted">시스템에 등록된 고객들의 최신 정보를 확인하고 상세 정보를 조회할 수 있습니다.</p>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>고객 ID</th>
+                <th>사용자 이름</th>
+                <th>기준일</th>
+                <th>성별</th>
+                <th>결혼 여부</th>
+                <th>교육 수준</th>
+                <th>자영업</th>
+                <th>상세 보기</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cust_info, user in pagination.items %}
+            <tr>
+                <td>{{ cust_info.cust_id }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ cust_info.base_dt.strftime('%Y-%m-%d') }}</td>
+                <td>{{ cust_info.gender }}</td>
+                <td>{{ cust_info.married }}</td>
+                <td>{{ cust_info.education }}</td>
+                <td>{{ cust_info.self_employed }}</td>
+                <td>
+                    <a href="{{ url_for('loan.cust_detail', user_id=cust_info.cust_id) }}" class="btn btn-sm btn-info text-white">
+                        <i class="bi bi-search"></i> 상세
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="8" class="text-center">등록된 고객 정보가 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{# 페이지네이션 매크로 사용 #}
+{% if pagination.pages > 1 %}
+    {{ macros.render_pagination(pagination, endpoint, filtered_args, 'page') }}
+{% endif %}
+
+<div class="mt-4">
+    <a href="{{ url_for('loan.expert_dashboard') }}" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> 대시보드로
+    </a>
+</div>
+{% endblock %}
