@@ -1,0 +1,63 @@
+{# apps/loan/templates/loan/cust_detail.html #}
+{% extends "loan_base.html" %}
+
+{% block loan_content %}
+<h3 class="mb-3"><i class="bi bi-person-badge"></i> 고객 상세 정보: {{ cust_info.user.username }}</h3>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">기본 정보 (기준일: {{ cust_info.base_dt.strftime('%Y-%m-%d') }})</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><strong>고객 ID:</strong> {{ cust_info.cust_id }}</li>
+                <li class="list-group-item"><strong>성별:</strong> {{ cust_info.gender }}</li>
+                <li class="list-group-item"><strong>결혼 여부:</strong> {{ cust_info.married }}</li>
+                <li class="list-group-item"><strong>교육 수준:</strong> {{ cust_info.education }}</li>
+                <li class="list-group-item"><strong>자영업 여부:</strong> {{ cust_info.self_employed }}</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-success text-white">가족 구성원 목록</div>
+            <div class="card-body p-0">
+                <table class="table table-sm table-striped mb-0">
+                    <thead>
+                        <tr>
+                            <th>기준일</th>
+                            <th>가족 ID</th>
+                            <th>동거 여부</th>
+                            <th>관리</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in family_members %}
+                        <tr>
+                            <td>{{ member.base_dt.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ member.family_cust_id }}</td>
+                            <td>{{ member.living_together }}</td>
+                            <td>
+                                <a href="#" class="btn btn-sm btn-danger disabled">삭제</a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center">등록된 가족 구성원이 없습니다.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer text-end">
+                <a href="{{ url_for('loan.add_family_member', user_id=cust_info.cust_id) }}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-plus-circle"></i> 가족 추가
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('loan.cust_list') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> 목록으로</a>
+</div>
+{% endblock %}

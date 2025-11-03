@@ -1,0 +1,56 @@
+{# apps/loan/templates/loan/default_account_list.html #}
+{% extends "loan_base.html" %}
+{% import "_macros.html" as macros %}
+
+{% block loan_content %}
+<h3><i class="bi bi-exclamation-triangle"></i> 연체 계좌 관리</h3>
+<p class="text-muted">모델 학습 및 대출 승인 관리에 사용될 연체 계좌 목록입니다.</p>
+
+<div class="mb-3 text-end">
+    <a href="{{ url_for('loan.default_account_form') }}" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> 새 계좌 등록
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>계좌 ID</th>
+                <th>등록일</th>
+                <th>등록 시간</th>
+                <th>연체 여부</th>
+                <th>관리</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for account in pagination.items %}
+            <tr>
+                <td>{{ account.loan_account_id }}</td>
+                <td>{{ account.registration_date.strftime('%Y-%m-%d') if account.registration_date else 'N/A' }}</td>
+                <td>{{ account.registration_time }}</td>
+                <td>
+                    <span class="badge bg-{% if account.loan_default == 'Yes' %}danger{% else %}success{% endif %}">
+                        {{ account.loan_default }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{{ url_for('loan.default_account_form', loan_account_id=account.loan_account_id) }}" class="btn btn-sm btn-warning">수정</a>
+                    <form method="POST" action="{{ url_for('loan.delete_default_account', loan_account_id=account.loan_account_id) }}" style="display:inline;" onsubmit="return confirm('정말로 이 계좌를 삭제하시겠습니까?');">
+                        <button type="submit" class="btn btn-sm btn-danger">삭제</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">등록된 연체 계좌가 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if pagination.pages > 1 %}
+    {{ macros.render_pagination(pagination, endpoint, filtered_args, 'page') }}
+{% endif %}
+{% endblock %}

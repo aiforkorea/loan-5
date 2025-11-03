@@ -1,0 +1,54 @@
+{# apps/loan/templates/loan/my_loan_list.html #}
+{% extends "loan_base.html" %}
+{% import "_macros.html" as macros %}
+
+{% block loan_content %}
+<h3><i class="bi bi-receipt"></i> 나의 대출 신청 내역</h3>
+
+<div class="mb-3 text-end">
+    <a href="{{ url_for('loan.apply_loan') }}" class="btn btn-primary">
+        <i class="bi bi-pencil-square"></i> 대출 신청하기
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>신청 ID</th>
+                <th>신청일</th>
+                <th>신청 금액</th>
+                <th>기간 (월)</th>
+                <th>신용기록</th>
+                <th>심사 상태</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in pagination.items %}
+            <tr>
+                <td>{{ loan.applicant_id }}</td>
+                <td>{{ loan.applicant_date.strftime('%Y-%m-%d') }}</td>
+                <td>{{ "{:,}".format(loan.loan_amount | default(0)) }}</td>
+                <td>{{ loan.loan_amount_term | default('N/A') }}</td>
+                <td>{{ loan.credit_history | default('N/A') }}</td>
+                <td>
+                    {% if loan.loan_account_id %}
+                        <span class="badge bg-success">승인 완료</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">심사 중</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">현재 대출 신청 내역이 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if pagination.pages > 1 %}
+    {{ macros.render_pagination(pagination, endpoint, filtered_args, 'page') }}
+{% endif %}
+{% endblock %}

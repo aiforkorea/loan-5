@@ -1,0 +1,58 @@
+{# apps/loan/templates/loan/loan_detail.html #}
+{% extends "loan_base.html" %}
+
+{% block loan_content %}
+<h3 class="mb-3"><i class="bi bi-card-checklist"></i> 대출 신청 상세 및 승인 (ID: {{ loan.applicant_id }})</h3>
+
+<form method="POST" class="needs-validation" novalidate>
+    {{ form.hidden_tag() }}
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-secondary text-white">신청 정보 (수정 가능)</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        {{ form.applicant_date.label(class="form-label") }}
+                        {{ form.applicant_date(class="form-control") }}
+                        {% for error in form.applicant_date.errors %}<span class="text-danger">{{ error }}</span>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.applicant_income.label(class="form-label") }}
+                        {{ form.applicant_income(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.credit_history.label(class="form-label") }}
+                        {{ form.credit_history(class="form-control") }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-success text-white">승인 관리</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">현재 상태:</label>
+                        {% if loan.loan_account_id %}
+                            <span class="badge bg-success fs-6">승인 완료 (계좌: {{ loan.loan_account_id }})</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark fs-6">승인 대기 중</span>
+                        {% endif %}
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        {{ form.loan_account_id.label(class="form-label") }}
+                        {{ form.loan_account_id(class="form-select") }}
+                        <small class="form-text text-muted">승인할 경우, 연체 계좌 목록에서 선택하세요.</small>
+                    </div>
+                </div>
+            </div>
+            <div class="text-end">
+                {{ form.submit(class="btn btn-primary btn-lg") }}
+                <a href="{{ url_for('loan.loan_list') }}" class="btn btn-secondary btn-lg">취소</a>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}

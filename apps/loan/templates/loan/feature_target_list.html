@@ -1,0 +1,69 @@
+{# apps/loan/templates/loan/feature_target_list.html #}
+{% extends "loan_base.html" %}
+{% import "_macros.html" as macros %}
+{# % from "_macros.html" import render_pagination % #}
+{% block loan_content %}
+<h3><i class="bi bi-file-earmark-spreadsheet"></i> 학습 데이터 (Features & Target) 조회</h3>
+<p class="text-muted">학습/평가를 위한 최종 데이터셋을 조회합니다.</p>
+
+<form method="GET" class="mb-4">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+            {{ form.base_ym.label(class="form-label") }}
+            {{ form.base_ym(class="form-control", placeholder="YYYYMM") }}
+        </div>
+        <div class="col-md-4">
+            {{ form.loan_status.label(class="form-label") }}
+            {{ form.loan_status(class="form-select") }}
+        </div>
+        <div class="col-md-2">
+            {{ form.submit(class="btn btn-primary w-100") }}
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-sm table-hover table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>기준월</th>
+                <th>신청 ID</th>
+                <th>성별/결혼</th>
+                <th>학력/자영업</th>
+                <th>가족수</th>
+                <th>수입액 (신청/공동)</th>
+                <th>신용기록</th>
+                <th>지역</th>
+                <th>**Target**</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in pagination.items %}
+            <tr>
+                <td>{{ row.base_ym }}</td>
+                <td>{{ row.applicant_id }}</td>
+                <td>{{ row.gender }}/{{ row.married }}</td>
+                <td>{{ row.education }}/{{ row.self_employed }}</td>
+                <td>{{ row.family_dependents }}</td>
+                <td>{{ "{:,}".format(row.applicant_income | default(0)) }}/{{ "{:,}".format(row.coapplicant_income | default(0)) }}</td>
+                <td>{{ row.credit_history | default('N/A') }}</td>
+                <td>{{ row.property_area }}</td>
+                <td>
+                    <span class="badge bg-{% if row.loan_status == 'Loan Default' %}danger{% else %}success{% endif %}">
+                        {{ row.loan_status }}
+                    </span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" class="text-center">조회된 학습 데이터가 없습니다.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if pagination.pages > 1 %}
+    {{ macros.render_pagination(pagination, endpoint, filtered_args, 'page') }}
+{% endif %}
+{% endblock %}

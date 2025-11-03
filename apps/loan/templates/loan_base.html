@@ -1,0 +1,47 @@
+{# apps/loan/templates/loan_base.html #}
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group">
+                {% if current_user.is_authenticated and (current_user.user_type.name == 'EXPERT' or current_user.user_type.name == 'ADMIN') %}
+                    <a href="{{ url_for('loan.expert_dashboard') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'loan.expert_dashboard' %}active{% endif %}">
+                        <i class="bi bi-speedometer2"></i> 전문가 대시보드
+                    </a>
+                    <a href="{{ url_for('loan.cust_list') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'loan.cust_list' %}active{% endif %}">
+                        <i class="bi bi-people"></i> 고객 정보 관리
+                    </a>
+                    <a href="{{ url_for('loan.loan_list') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'loan.loan_list' %}active{% endif %}">
+                        <i class="bi bi-card-checklist"></i> 대출 신청 관리
+                    </a>
+                    <a href="{{ url_for('loan.feature_target_list') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'loan.feature_target_list' %}active{% endif %}">
+                        <i class="bi bi-file-earmark-spreadsheet"></i> 학습 데이터 조회
+                    </a>
+                    {# 연체 계좌 관리 링크 추가 필요 #}
+                {% else %}
+                    <a href="{{ url_for('loan.index') }}" class="list-group-item list-group-item-action {% if request.endpoint == 'loan.index' %}active{% endif %}">
+                        <i class="bi bi-house"></i> 나의 대출 홈
+                    </a>
+                    {# 나의 대출 신청 목록, 신규 신청 등 링크 추가 필요 #}
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-9">
+            {% block loan_content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

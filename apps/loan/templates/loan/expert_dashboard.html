@@ -1,0 +1,57 @@
+{# apps/loan/templates/loan/expert_dashboard.html #}
+{% extends "loan_base.html" %}
+
+{% block loan_content %}
+<h3 class="mb-4"><i class="bi bi-speedometer2"></i> 전문가 대시보드</h3>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card text-bg-primary shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">총 고객 수 (최신 정보 기준)</h5>
+                <p class="card-text fs-2">{{ total_cust }} 명</p>
+                <a href="{{ url_for('loan.cust_list') }}" class="card-link text-white text-decoration-none">
+                    <i class="bi bi-arrow-right-circle"></i> 목록 보기
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-bg-info shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">총 대출 신청 건수</h5>
+                <p class="card-text fs-2">{{ total_loans }} 건</p>
+                <a href="{{ url_for('loan.loan_list') }}" class="card-link text-white text-decoration-none">
+                    <i class="bi bi-arrow-right-circle"></i> 목록 보기
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card text-bg-warning shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">승인 대기 중인 신청</h5>
+                <p class="card-text fs-2">{{ pending_loans }} 건</p>
+                <a href="{{ url_for('loan.loan_list', status='Pending') }}" class="card-link text-white text-decoration-none">
+                    <i class="bi bi-arrow-right-circle"></i> 처리하기
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4 class="mt-4"><i class="bi bi-database"></i> 기타 관리</h4>
+<ul class="list-group">
+    <li class="list-group-item">
+        <a href="{{ url_for('loan.default_account_list') }}" class="text-decoration-none">
+            연체 계좌 정보 관리 (CRUD)
+        </a>
+    </li>
+    <li class="list-group-item">
+        <a href="{{ url_for('loan.feature_target_list') }}" class="text-decoration-none">
+            모델 학습 데이터 조회
+        </a>
+    </li>
+</ul>
+
+{% endblock %}
