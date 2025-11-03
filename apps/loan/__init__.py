@@ -8,4 +8,3 @@ loan = Blueprint('loan', __name__, template_folder='templates')
 from . import views  # views.py import해서 라우팅 등록
 #from . import errors  # errors.py import해서 에러 핸들러 등록
 #from . import forms  # forms.py import해서 폼 등록
-

@@ -59,8 +59,8 @@ def create_app():   # factory 함수
     from .admin import admin
     from .mypage import mypage
     from .match import match            
-    from .iris import iris    # 오류 발생
-    from .dashboard import dashboard    # 최초에는 오류 발생
+    from .iris import iris    
+    from .dashboard import dashboard    
     from .loan import loan    # 최초에는 오류 발생
 
     app.register_blueprint(main)
